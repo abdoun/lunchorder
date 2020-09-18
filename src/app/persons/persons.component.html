@@ -1,0 +1,93 @@
+<h3>Browse the persons</h3>
+<button type="button" class="btn btn-info">
+  Count: <span class="badge badge-light">{{ persons?.length }}</span>
+  <span class="sr-only">unread messages</span>
+</button>
+<table class="table table-hover">
+    <thead>
+      <tr>
+        <th scope="col">
+            <button (click)="addPerson();" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+            </button>
+        </th>
+        <th scope="col">Name</th>
+        <th scope="col">Username</th>
+        <th scope="col">Password</th>
+        <th scope="col">Orders</th>
+      </tr>
+    </thead>
+    <tbody *ngIf="persons?.length > 0">
+      <tr *ngFor="let person of persons">
+        <th scope="row">
+          <button (click)="editPerson(person.personid)" class="btn btn-primary mr-1" data-toggle="modal" data-target="#ModalEdit">
+            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+          </button>
+          <button (click)="deletePerson(person.personid)" class="btn btn-danger mr-1" id="deleteButton-{{person.personid}}">
+            <i class="fa fa-trash-o" aria-hidden="true"></i>
+          </button>
+        </th>
+        <td>{{ person.name }}</td>
+        <td>{{ person.username }}</td>
+        <td>******</td>
+        <td>
+          <button routerLink="/orders/{{person.personid}}" class="btn btn-success" [disabled]="ordersCount[person.personid] < 1">
+            <i class="fa fa-cutlery" aria-hidden="true"></i>
+            <span class="badge badge-light ml-1">{{ ordersCount[person.personid] > 0 ? ordersCount[person.personid] : '0' }}</span>
+          </button>
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  
+  <!-- Modal -->
+  <div class="modal fade" id="ModalEdit" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-toped" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalCenterTitle">Add/Edit a meal</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body-edit">
+          <div id="loading">...</div>
+          <div [ngClass]="msg == 'it is updated' ? 'alert alert-success' : 'alert alert-danger'" *ngIf="msg != ''">{{msg}}</div>
+          <form [formGroup]="editPersonForm" (ngSubmit)="onSubmit()" class="form-horizontal">
+            <div class="form-group row">
+              <label for="name" class="col-sm-3 col-form-label">Name:</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" formControlName="name" id="name" placeholder="Name" required>
+              </div>
+            </div>
+            <div class="form-group row">
+                <label for="username" class="col-sm-3 col-form-label">username:</label>
+                <div class="col-sm-9">
+                  <input type="text" class="form-control" formControlName="username" id="username" placeholder="Username" required>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="password" class="col-sm-3 col-form-label">Password:</label>
+                <div class="col-sm-9">
+                  <input type="password" class="form-control" formControlName="password" id="password" placeholder="Password" required>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-offset-3 col-sm-6">
+                  <button type="submit" class="btn btn-primary" [disabled]="!editPersonForm.valid">
+                      <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                  </button>
+                </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button (click)="refresh();" type="button" class="btn btn-primary">
+              <i class="fa fa-refresh" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>

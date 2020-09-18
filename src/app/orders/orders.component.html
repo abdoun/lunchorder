@@ -1,0 +1,130 @@
+<h3>Browse the meals</h3>
+<button type="button" class="btn btn-info mr-1" (click)="getOrders()">
+  Orders: <span class="badge badge-light">{{ count }}</span>
+  <span class="sr-only">unread messages</span>
+</button>
+<button type="button" class="btn btn-info" (click)="getTodayOrders()">
+    Today <span class="badge badge-light">{{ todayorderCount > 0 ? todayorderCount : '0' }}</span>
+    <span class="sr-only">unread messages</span>
+  </button>
+<table class="table table-hover">
+    <thead>
+      <tr>
+        <th scope="col">
+            <button (click)="addOrder();" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+            </button>
+        </th>
+        <th scope="col">Date</th>
+        <th scope="col">Person</th>
+        <th scope="col">Meal</th>
+        <th scope="col">Meal Size</th>
+        <th scope="col">Meal Dressing</th>
+        <th scope="col">Meal Price</th>
+        <th scope="col">Paid Method</th>
+      </tr>
+    </thead>
+    <tbody *ngIf="orders?.length > 0">
+      <tr *ngFor="let order of orders">
+        <th scope="row">
+            <button (click)="editOrder(order.orderid)" class="btn btn-primary mr-1" data-toggle="modal" data-target="#ModalEdit">
+                <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+              </button>
+              <button (click)="deleteOrder(order.orderid)" class="btn btn-danger mr-1" id="deleteButton-{{order.orderid}}">
+                <i class="fa fa-trash-o" aria-hidden="true"></i>
+              </button>
+        </th>
+        <td>{{ order.date }}</td>
+        <td>{{ getPersonById(order.person) }}</td>
+        <td>{{ getMealById(order.meal) }}</td>
+        <td>{{ mealSizes[order.mealsize] }}</td>
+        <td>{{ order.mealdressing }}</td>
+        <td>{{ order.mealprice }} €</td>
+        <td>{{ paidMethodes[order.paidmethod] }}</td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  
+  <!-- Modal -->
+  <div class="modal fade" id="ModalEdit" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-toped" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalCenterTitle">Add/Edit a meal</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body-edit">
+          <div id="loading">...</div>
+          <div [ngClass]="msg == 'it is updated' ? 'alert alert-success' : 'alert alert-danger'" *ngIf="msg != ''">{{msg}}</div>
+          <form [formGroup]="editOrderForm" (ngSubmit)="onSubmit()" class="form-horizontal">
+            <div class="form-group row">
+              <label for="date" class="col-sm-3 col-form-label">Date:</label>
+              <div class="col-sm-9">
+                <input type="date" class="form-control" formControlName="date" id="date" required>
+              </div>
+            </div>
+            <div class="form-group row">
+                <label for="person" class="col-sm-3 col-form-label">Person:</label>
+                <div class="col-sm-9">
+                  <select class="form-control" formControlName="person" id="person" placeholder="Person" required>
+                      <option *ngFor="let person of persons" [value]="person.personid">{{person.name}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="meal" class="col-sm-3 col-form-label">Meal:</label>
+                <div class="col-sm-9">
+                    <select class="form-control" formControlName="meal" id="meal" placeholder="Meal" required>
+                        <option *ngFor="let meal of meals" [value]="meal.mealid">{{meal.name}}</option>
+                      </select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="mealsize" class="col-sm-3 col-form-label">Size:</label>
+                <div class="col-sm-9">
+                    <select class="form-control" formControlName="mealsize" id="mealsize" placeholder="Meal Size" required>
+                        <option *ngFor="let mealsize of mealSizes; let i = index" [value]="i">{{mealsize}}</option>
+                      </select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="mealdressing" class="col-sm-3 col-form-label">dressing:</label>
+                <div class="col-sm-9">
+                  <input type="text" class="form-control" formControlName="mealdressing" id="mealdressing" placeholder="Meal dressing">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="mealprice" class="col-sm-3 col-form-label">Price:</label>
+                <div class="col-sm-9">
+                  <input type="number" min="1" max="100" class="form-control" formControlName="mealprice" id="mealprice" placeholder="Meal Price" required>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="paidmethod" class="col-sm-3 col-form-label">Paid method:</label>
+                <div class="col-sm-9">
+                    <select class="form-control" formControlName="paidmethod" id="paidmethod" placeholder="Meal Size" required>
+                        <option *ngFor="let paidmethod of paidMethodes; let i = index" [value]="i">{{paidmethod}}</option>
+                      </select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-offset-3 col-sm-6">
+                  <button type="submit" class="btn btn-primary" [disabled]="!editOrderForm.valid">
+                      <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                  </button>
+                </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button (click)="refresh();" type="button" class="btn btn-primary">
+              <i class="fa fa-refresh" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
