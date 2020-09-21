@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Order } from './order';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -10,9 +11,9 @@ export class OrderService {
 
   constructor(private http: HttpClient) {   }
 
-  ordersUrl = 'http://localhost:52773/lunchorder/orders';
-  orderUrl = 'http://localhost:52773/lunchorder/order/';
-  newOrderUrl = 'http://localhost:52773/lunchorder/neworder';
+  ordersUrl = environment.apiUrl + '/orders';
+  orderUrl = environment.apiUrl + '/order/';
+  newOrderUrl = environment.apiUrl + '/neworder';
   headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa('abd:123') })};
 
   getOrders(): Observable<Order[]> {

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Person } from './person';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -10,9 +11,9 @@ export class PersonService {
 
   constructor(private http: HttpClient) { }
 
-  personsUrl = 'http://localhost:52773/lunchorder/persons';
-  personUrl = 'http://localhost:52773/lunchorder/person/';
-  newPersonUrl = 'http://localhost:52773/lunchorder/newperson';
+  personsUrl = environment.apiUrl + '/persons';
+  personUrl = environment.apiUrl + '/person/';
+  newPersonUrl = environment.apiUrl + '/newperson';
   headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa('abd:123') })};
 
   getPersons(): Observable<Person[]> {

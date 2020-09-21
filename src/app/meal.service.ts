@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Meal } from './meal';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -10,9 +11,9 @@ export class MealService {
 
   constructor(private http: HttpClient) {   }
 
-  mealsUrl = 'http://localhost:52773/lunchorder/meals';
-  mealUrl = 'http://localhost:52773/lunchorder/meal/';
-  newMealUrl = 'http://localhost:52773/lunchorder/newmeal';
+  mealsUrl = environment.apiUrl + '/meals';
+  mealUrl = environment.apiUrl + 'r/meal/';
+  newMealUrl = environment.apiUrl + '/newmeal';
   headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa('abd:123') })};
 
   getMeals(): Observable<Meal[]> {
