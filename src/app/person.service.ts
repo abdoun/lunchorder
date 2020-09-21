@@ -14,7 +14,7 @@ export class PersonService {
   personsUrl = environment.apiUrl + '/persons';
   personUrl = environment.apiUrl + '/person/';
   newPersonUrl = environment.apiUrl + '/newperson';
-  headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa('abd:123') })};
+  headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa(environment.AuthorizationUsername + ':' + environment.AuthorizationPassword) })};
 
   getPersons(): Observable<Person[]> {
     return this.http.get<Person[]>(this.personsUrl, this.headers); 

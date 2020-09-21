@@ -14,7 +14,7 @@ export class OrderService {
   ordersUrl = environment.apiUrl + '/orders';
   orderUrl = environment.apiUrl + '/order/';
   newOrderUrl = environment.apiUrl + '/neworder';
-  headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa('abd:123') })};
+  headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa(environment.AuthorizationUsername + ':' + environment.AuthorizationPassword) })};
 
   getOrders(): Observable<Order[]> {
     return this.http.get<Order[]>(this.ordersUrl, this.headers); 

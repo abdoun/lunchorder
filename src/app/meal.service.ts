@@ -14,7 +14,7 @@ export class MealService {
   mealsUrl = environment.apiUrl + '/meals';
   mealUrl = environment.apiUrl + '/meal/';
   newMealUrl = environment.apiUrl + '/newmeal';
-  headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa('abd:123') })};
+  headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa(environment.AuthorizationUsername + ':' + environment.AuthorizationPassword) })};
 
   getMeals(): Observable<Meal[]> {
     return this.http.get<Meal[]>(this.mealsUrl, this.headers); 

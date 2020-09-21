@@ -4,7 +4,9 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:52773/lunchorder'
+  apiUrl: 'http://localhost:52773/lunchorder',
+  AuthorizationUsername: 'abd',
+  AuthorizationPassword: '123'
 };
 
 /*
