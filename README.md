@@ -7,7 +7,7 @@ Lunch Order is a simple application for add/edit/delete/browse daily orders meal
 Bootstrap, JQuery, Angular 10, Awesomefont 4.7, Small Business Bootstrap Template  
 ## Todo: 
 
-Paging, Filter, Sorting, Authentication and custom configuration file orders,meals,persons data tables from frontend to backend by http request with JSON API  
+Paging, Filter, Sorting and Authentication orders,meals,persons data tables from frontend to backend by http request with JSON API  
 
 by: Abdullah alaswad
 
