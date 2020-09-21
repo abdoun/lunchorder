@@ -12,7 +12,7 @@ export class MealService {
   constructor(private http: HttpClient) {   }
 
   mealsUrl = environment.apiUrl + '/meals';
-  mealUrl = environment.apiUrl + 'r/meal/';
+  mealUrl = environment.apiUrl + '/meal/';
   newMealUrl = environment.apiUrl + '/newmeal';
   headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa('abd:123') })};
 
