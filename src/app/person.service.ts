@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Person } from './person';
 import { environment } from 'src/environments/environment';
@@ -14,7 +14,7 @@ export class PersonService {
   personsUrl = environment.apiUrl + '/persons';
   personUrl = environment.apiUrl + '/person/';
   newPersonUrl = environment.apiUrl + '/newperson';
-  headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa(environment.AuthorizationUsername + ':' + environment.AuthorizationPassword) })};
+  headers = {};
 
   getPersons(): Observable<Person[]> {
     return this.http.get<Person[]>(this.personsUrl, this.headers); 

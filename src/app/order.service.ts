@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Order } from './order';
 import { environment } from 'src/environments/environment';
@@ -14,7 +14,7 @@ export class OrderService {
   ordersUrl = environment.apiUrl + '/orders';
   orderUrl = environment.apiUrl + '/order/';
   newOrderUrl = environment.apiUrl + '/neworder';
-  headers = {headers: new HttpHeaders({ Authorization: 'Basic ' + btoa(environment.AuthorizationUsername + ':' + environment.AuthorizationPassword) })};
+  headers = {};
 
   getOrders(): Observable<Order[]> {
     return this.http.get<Order[]>(this.ordersUrl, this.headers); 
