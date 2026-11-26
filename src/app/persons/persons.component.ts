@@ -6,6 +6,7 @@ import { PersonService } from '../person.service';
 import { OrderService } from '../order.service';
 import { Order } from '../order';
 import { environment } from 'src/environments/environment';
+import { AuthService } from '../auth.service';
 
 declare var $: any;
 
@@ -20,13 +21,19 @@ export class PersonsComponent implements OnInit {
   persons : Person[];
   ordersCount: number[] = [];
   msg: string = '';
+  currentUsername: string = null;
+  isAdmin = false;
   editPersonForm = new FormGroup({
     name: new FormControl(''),
     username: new FormControl(''),
     password: new FormControl('')
   });
 
-  constructor(private personsService: PersonService, private router: Router, private orderService: OrderService) { }
+  constructor(private personsService: PersonService, private router: Router, private orderService: OrderService, private auth: AuthService) { }
+
+  canManage(person: Person): boolean {
+    return this.isAdmin || person.username === this.currentUsername;
+  }
 
   getPersons(): void {
     this.personsService.getPersons().subscribe(persons => {this.persons = persons, this.getPersonsOrderCount(persons)});
@@ -99,6 +106,8 @@ export class PersonsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.currentUsername = this.auth.getUsername();
+    this.isAdmin = this.auth.isAdmin();
     this.getPersons();
   }
 

@@ -20,10 +20,10 @@
     <tbody *ngIf="persons?.length > 0">
       <tr *ngFor="let person of persons">
         <th scope="row">
-          <button (click)="editPerson(person.personid)" class="btn btn-primary mr-1" data-toggle="modal" data-target="#ModalEdit">
+          <button (click)="editPerson(person.personid)" class="btn btn-primary mr-1" data-toggle="modal" data-target="#ModalEdit" [disabled]="!canManage(person)" title="You can only change your own account">
             <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
           </button>
-          <button (click)="deletePerson(person.personid)" class="btn btn-danger mr-1" id="deleteButton-{{person.personid}}">
+          <button (click)="deletePerson(person.personid)" class="btn btn-danger mr-1" id="deleteButton-{{person.personid}}" [disabled]="!canManage(person)" title="You can only delete your own account">
             <i class="fa fa-trash-o" aria-hidden="true"></i>
           </button>
         </th>
