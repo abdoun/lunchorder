@@ -7,7 +7,7 @@
     <thead>
       <tr>
         <th scope="col">
-            <button (click)="addPerson();" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit">
+            <button (click)="addPerson();" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" [disabled]="!isAdmin" title="Only the admin can add users">
                 <i class="fa fa-plus" aria-hidden="true"></i>
             </button>
         </th>

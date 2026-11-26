@@ -67,6 +67,7 @@ export class PersonsComponent implements OnInit {
   }
 
   addPerson() {
+    if (!this.isAdmin) { return; }
     $('#loading').html('<div class="text-center"><div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div></div>');
     this.msg = '';
     this.person = null;
